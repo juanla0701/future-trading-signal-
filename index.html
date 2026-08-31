@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0D1117">
+<meta name="description" content="Binance 선물 매수/매도 신호 감시 도구 (자동매매 아님)">
+<title>선물 신호 감시</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<div id="toastBox"></div>
+
+<div class="topbar">
+  <div class="brand">
+    <span class="dot"></span>
+    <h1 data-i18n="appNameShort">신호감시</h1>
+  </div>
+  <div class="topbar-actions">
+    <button class="icon-btn" id="langToggle" title="KO/EN">가/A</button>
+    <button class="icon-btn" id="settingsBtn" title="settings">⚙</button>
+  </div>
+</div>
+
+<div id="settingsPanel">
+  <div class="settings-inner">
+    <div class="settings-row">
+      <label data-i18n="timeframe">시간봉</label>
+      <select id="timeframeSelect"></select>
+    </div>
+    <div class="settings-row">
+      <label data-i18n="language">언어</label>
+      <span style="font-size:12px; color:var(--text-dim);">한국어 / English</span>
+    </div>
+    <div class="settings-row">
+      <button id="notifyBtn" data-i18n="enableNotify" style="width:100%;">알림 켜기</button>
+    </div>
+    <form class="add-form" id="addForm">
+      <input type="text" id="symbolInput" maxlength="20">
+      <button type="submit" data-i18n="addSymbol">추가</button>
+    </form>
+    <div class="settings-row">
+      <span data-i18n="symbolLimit">종목</span>
+      <span class="count-label" id="symbolCount">0 / 20</span>
+    </div>
+    <div class="chip-list" id="chipList"></div>
+    <div class="disclaimer" data-i18n="disclaimer">
+      이 앱은 매수/매도 신호만 알려주며 자동으로 주문을 실행하지 않습니다.
+    </div>
+  </div>
+</div>
+
+<div id="list"></div>
+
+<!-- Detail view -->
+<div id="detailView">
+  <div class="detail-top">
+    <button id="detailBack">‹</button>
+    <h2 id="detailSym">-</h2>
+  </div>
+  <div class="detail-body">
+    <div class="detail-price-row">
+      <div id="detailPrice">-</div>
+      <div class="badge-lg wait" id="detailBadge">대기</div>
+    </div>
+    <div class="detail-reason" id="detailReason"></div>
+
+    <div class="detail-stats">
+      <div class="detail-stat"><div class="k" data-i18n="trend">추세</div><div class="v detail-trend" id="detailTrend">-</div></div>
+      <div class="detail-stat"><div class="k">DIF</div><div class="v" id="detailDif">-</div></div>
+      <div class="detail-stat"><div class="k">DEA</div><div class="v" id="detailDea">-</div></div>
+      <div class="detail-stat"><div class="k">RSI</div><div class="v" id="detailRsi">-</div></div>
+    </div>
+
+    <div class="chart-label" data-i18n="chart">가격 / Heikin Ashi</div>
+    <canvas class="chart-price-lg" id="detailChartPrice"></canvas>
+    <div class="chart-label" data-i18n="macdChart">MACD</div>
+    <canvas class="chart-sub-lg" id="detailChartMacd"></canvas>
+    <div class="chart-label" data-i18n="rsiChart">RSI</div>
+    <canvas class="chart-sub-lg" id="detailChartRsi"></canvas>
+
+    <div id="detailUpdated">-</div>
+  </div>
+</div>
+
+<!-- Install (PWA) banner -->
+<div id="installBanner">
+  <div class="install-text">
+    <strong data-i18n="installTitle">홈 화면에 추가</strong>
+    <span data-i18n="installBody">앱처럼 바로 켤 수 있도록 홈 화면에 추가하세요.</span>
+  </div>
+  <button id="installBtn" data-i18n="installBtn">추가</button>
+  <button id="installDismiss">&times;</button>
+</div>
+
+<script src="./js/config.js"></script>
+<script src="./js/i18n.js"></script>
+<script src="./js/indicators/heikinAshi.js"></script>
+<script src="./js/indicators/macd.js"></script>
+<script src="./js/indicators/rsi.js"></script>
+<script src="./js/signals.js"></script>
+<script src="./js/binanceApi.js"></script>
+<script src="./js/state.js"></script>
+<script src="./js/charts.js"></script>
+<script src="./js/ui.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
